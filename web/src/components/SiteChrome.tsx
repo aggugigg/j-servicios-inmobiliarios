@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Icon } from './Icon';
-import { SITE, instagramLink, whatsappLink } from '@/lib/site';
+import { SITE, instagramLink, mailLink, whatsappLink } from '@/lib/site';
 
 export function TopBar() {
   return (
@@ -62,8 +62,8 @@ export function Footer() {
           <h4>Contacto</h4>
           <div className="col">
             <span><Icon name="pin" size={18} color="var(--gold-l)" />{SITE.city}</span>
-            <span><Icon name="phone" size={18} color="var(--gold-l)" />{SITE.phone}</span>
-            <span><Icon name="mail" size={18} color="var(--gold-l)" />{SITE.email}</span>
+            <a href={whatsappLink()}><Icon name="phone" size={18} color="var(--gold-l)" />{SITE.phone}</a>
+            <a href={mailLink}><Icon name="mail" size={18} color="var(--gold-l)" />{SITE.email}</a>
             <a href={instagramLink} target="_blank" rel="noopener noreferrer"><Icon name="ig" size={18} color="var(--gold-l)" />@{SITE.instagram}</a>
           </div>
         </div>

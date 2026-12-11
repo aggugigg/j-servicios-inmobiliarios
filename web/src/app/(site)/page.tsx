@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icon';
 import { PropertyCard } from '@/components/PropertyCard';
 import { SearchBox } from '@/components/SearchBox';
 import { fetchProperties, fetchZones, imageUrl } from '@/lib/api';
-import { SITE, instagramLink, whatsappLink } from '@/lib/site';
+import { SITE, instagramLink, mailLink, whatsappLink } from '@/lib/site';
 
 export const revalidate = 60;
 
@@ -101,7 +101,10 @@ export default async function Home() {
 
       <section className="section" id="sobre-mi">
         <div className="wrap about">
-          <div className="about-photo">Foto de Julieta</div>
+          <div className="about-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/julieta.jpg" alt="Julieta J. Díaz, corredora inmobiliaria" />
+          </div>
           <div className="about-text">
             <div className="eyebrow">Sobre mí</div>
             <h2 className="section-title">Julieta J. Díaz</h2>
@@ -129,7 +132,7 @@ export default async function Home() {
             <div className="contact-list">
               <a className="contact-item" href={whatsappLink()}><span className="c"><Icon name="chat" size={22} color="var(--mag)" /></span><span><small>WhatsApp</small><b>{SITE.phone}</b></span></a>
               <a className="contact-item" href={instagramLink} target="_blank" rel="noopener noreferrer"><span className="c"><Icon name="ig" size={22} color="var(--mag)" /></span><span><small>Instagram</small><b>@{SITE.instagram}</b></span></a>
-              <div className="contact-item"><span className="c"><Icon name="mail" size={22} color="var(--mag)" /></span><span><small>Correo</small><b>{SITE.email}</b></span></div>
+              <a className="contact-item" href={mailLink}><span className="c"><Icon name="mail" size={22} color="var(--mag)" /></span><span><small>Correo</small><b>{SITE.email}</b></span></a>
               <div className="contact-item"><span className="c"><Icon name="pin" size={22} color="var(--mag)" /></span><span><small>Ubicación</small><b>{SITE.city}</b></span></div>
             </div>
           </div>
