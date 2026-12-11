@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { Icon } from './Icon';
+import { HeaderNav } from './HeaderNav';
 import { SITE, instagramLink, mailLink, whatsappLink } from '@/lib/site';
 
 export function TopBar() {
   return (
     <div className="topbar">
       <div className="wrap">
-        <span><Icon name="pin" size={16} color="var(--gold-l)" />{SITE.city}</span>
+        <span className="tb-city"><Icon name="pin" size={16} color="var(--gold-l)" />{SITE.city}</span>
         <span className="group">
           <a href={whatsappLink()}><Icon name="phone" size={16} color="var(--gold-l)" />{SITE.phone}</a>
-          <a href={instagramLink} target="_blank" rel="noopener noreferrer"><Icon name="ig" size={16} color="var(--gold-l)" />@{SITE.instagram}</a>
+          <a href={instagramLink} target="_blank" rel="noopener noreferrer"><Icon name="ig" size={16} color="var(--gold-l)" /><span className="tb-ig">@{SITE.instagram}</span></a>
         </span>
       </div>
     </div>
@@ -25,14 +26,7 @@ export function Header() {
           <img src="/logo.png" alt="Julieta J. Díaz, Servicios Inmobiliarios" />
           <span>Servicios<br />Inmobiliarios</span>
         </Link>
-        <nav className="nav" aria-label="Principal">
-          <Link href="/">Inicio</Link>
-          <Link href="/propiedades">Propiedades</Link>
-          <Link href="/#servicios">Servicios</Link>
-          <Link href="/#sobre-mi">Sobre mí</Link>
-          <Link href="/#contacto">Contacto</Link>
-        </nav>
-        <Link className="btn btn-m" href="/#contacto">Pedí tu tasación</Link>
+        <HeaderNav />
       </div>
     </header>
   );

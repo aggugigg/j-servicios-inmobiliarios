@@ -51,6 +51,8 @@ p { margin: 0; }
 .nav { display: flex; flex-wrap: wrap; gap: 6px 30px; align-items: center; }
 .nav a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 2px; border-bottom: 2px solid transparent; }
 .nav a:hover { border-bottom-color: var(--mag); color: var(--mag); }
+.nav-toggle { display: none; }
+.nav-panel { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 12px 32px; flex-wrap: wrap; }
 
 /* Hero */
 .hero { background: var(--ivory); }
@@ -236,6 +238,23 @@ table.t tbody tr:last-child td { border-bottom: 0; }
 .inq .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); }
 .inq .meta a { text-decoration: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 860px) {
+  .topbar .wrap { justify-content: center; padding-top: 8px; padding-bottom: 8px; }
+  .topbar .tb-city { display: none; }
+  .topbar .group { justify-content: center; gap: 8px 20px; flex-wrap: nowrap; }
+  .topbar .tb-ig { display: none; }
+  .header .wrap { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; gap: 12px; }
+  .brand { gap: 10px; min-width: 0; }
+  .brand img { height: 52px; }
+  .brand span { font-size: 9px; letter-spacing: 0.22em; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; flex: none; }
+  .nav-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(27,21,25,.12); padding: 8px 20px 20px; flex-direction: column; align-items: stretch; gap: 14px; }
+  .nav-panel.open { display: flex; }
+  .nav { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav a { display: block; padding: 14px 2px; font-size: 16px; border-bottom: 1px solid var(--line); }
+  .nav-panel .btn { width: 100%; text-align: center; justify-content: center; }
+}
 
 @media (max-width: 720px) {
   .wrap { padding: 0 20px; }
